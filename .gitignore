@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+logs/
+sessions/
+memory/
+config/config.json
+.env
+.venv/
+mybot_ai.egg-info/
+sandbox/
+scripts/*.local.ps1
+

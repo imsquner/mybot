@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mybot-ai"
+version = "0.1.0"
+description = "Minimal personal bot with rule-first routing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+	"qq-botpy>=1.2.1",
+]
+
+[project.scripts]
+mybot = "mybot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mybot*"]

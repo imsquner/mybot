@@ -1,0 +1,57 @@
+{
+	"profile": {
+		"name": "NAVI",
+		"description": "Your companion in personal growth",
+		"workspace_scope": "personal_grownup",
+		"language": "zh-CN+en",
+		"data_format": "markdown-first",
+		"version": "1.0.0",
+		"created_on": "2026-04-03",
+		"last_updated": "2026-04-03"
+	},
+	"entrypoints": {
+		"index": "./00_INDEX.md",
+		"manual": "./README.md",
+		"memory_log": "./copilot_memory.md"
+	},
+	"naming_rules": {
+		"day": "YYYY-MM-DD",
+		"week": "YYYY-Www",
+		"month": "YYYY-MM"
+	},
+	"workflow_chain": [
+		"Epic Kickoff",
+		"Check-In",
+		"Weekly Reflection",
+		"Look Back"
+	],
+	"modules": {
+		"epic_kickoff": "./memory/epic_kickoff/INDEX.md",
+		"check_ins": "./memory/check_ins/INDEX.md",
+		"weekly_reflection": "./memory/weekly_reflection/INDEX.md",
+		"look_back": "./memory/look_back/INDEX.md",
+		"quote": "./memory/quote/INDEX.md",
+		"badges": "./memory/badges/INDEX.md",
+		"calendar": "./memory/calendar/INDEX.md",
+		"analytics": "./memory/analytics/INDEX.md",
+		"goals": "./memory/goals/INDEX.md"
+	},
+	"scheduling_policy": {
+		"dynamic_date_recognition": true,
+		"verify_current_date_for_relative_time": true,
+		"confirm_timezone_before_scheduling": true
+	},
+	"maintenance": {
+		"daily": "add check-in entries",
+		"weekly": "run kickoff and reflection",
+		"monthly": "update analytics summary",
+		"every_6_weeks": "generate look back report"
+	},
+	"quick_mode": {
+		"kickoff": "./memory/epic_kickoff/QUICK_TEMPLATE.md",
+		"check_in": "./memory/check_ins/QUICK_TEMPLATE.md",
+		"reflection": "./memory/weekly_reflection/QUICK_TEMPLATE.md",
+		"look_back": "./memory/look_back/QUICK_TEMPLATE.md",
+		"weekly_checklist": "./memory/analytics/WEEKLY_REVIEW_CHECKLIST.md"
+	}
+}

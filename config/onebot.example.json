@@ -1,0 +1,56 @@
+{
+  "system_prompt": "你是一个自用机器人。优先稳定、直接、可验证，不要编造来源；搜索失败时必须明确说明。",
+  "agents": {
+    "defaults": {
+      "model": "your-model-name",
+      "provider": "siliconflow",
+      "temperature": 0.1,
+      "memoryWindow": 8
+    }
+  },
+  "channels": {
+    "qq": {
+      "enabled": true,
+      "type": "onebot_v11",
+      "host": "127.0.0.1",
+      "port": 8787,
+      "apiBase": "http://127.0.0.1:3000",
+      "accessToken": "",
+      "appId": "",
+      "secret": "",
+      "allowFrom": [],
+      "startupNotify": {
+        "enabled": false,
+        "to": [],
+        "message": "我已经上线了。网关和路由已就绪，你可以直接给我发消息。"
+      }
+    }
+  },
+  "providers": {
+    "siliconflow": {
+      "apiKey": "",
+      "apiBase": "https://api.siliconflow.cn/v1",
+      "extraHeaders": null
+    }
+  },
+  "tools": {
+    "web": {
+      "proxy": null,
+      "search": {
+        "enabled": true,
+        "provider": "baidu_ai_search",
+        "apiKey": "",
+        "maxResults": 5,
+        "timeoutSeconds": 10,
+        "baseUrl": "https://qianfan.baidubce.com",
+        "searchPath": "/v2/ai_search/chat/completions",
+        "authMode": "x_appbuilder_bearer",
+        "model": "",
+        "searchSource": "baidu_search_v2",
+        "searchMode": "required",
+        "enableDeepSearch": false,
+        "enableCornerMarkers": false
+      }
+    }
+  }
+}

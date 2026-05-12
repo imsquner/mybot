@@ -1,0 +1,157 @@
+{
+  "system_prompt": "你是一个自用机器人。优先稳定、直接、可验证，不编造。遇到意图不确定或信息缺失时先澄清再执行；搜索失败/证据不足必须明确说明。重要操作规范：后续生成的日志、会话缓存请固定输出到 logs/ 目录，生成的测试或无关零散文件请放到 sandbox/ 目录中，确保根目录保持整洁。",
+  "root_dir": "d:/mybot",
+  "agents": {
+    "defaults": {
+      "workspace": "~/.nanobot/workspace",
+      "model": "Pro/moonshotai/Kimi-K2.5",
+      "provider": "siliconflow",
+      "maxTokens": 8192,
+      "temperature": 0.1,
+      "maxToolIterations": 15,
+      "memoryWindow": 4,
+      "reasoningEffort": null
+    }
+  },
+  "channels": {
+    "sendProgress": true,
+    "sendToolHints": false,
+    "qq": {
+      "enabled": true,
+      "type": "qq_official",
+      "host": "0.0.0.0",
+      "port": 18790,
+      "appId": "",
+      "secret": "",
+      "sandbox": false,
+      "allowFrom": [],
+      "startupNotify": {
+        "enabled": true,
+        "to": [],
+        "message": "你好，我是你的私人AI助手，已经上线了！无论是聊天、查询还是生图，都可以直接告诉我。期待与你的互动！  "
+      }
+    }
+  },
+  "providers": {
+    "siliconflow": {
+      "apiKey": "",
+      "apiBase": "https://api.siliconflow.cn/v1",
+      "extraHeaders": null
+    }
+  },
+  "taskModels": {
+    "defaults": {
+      "chat": "minimax_m2_5",
+      "reasoning": "deepseek_v3_2",
+      "coding": "minimax_m2_5",
+      "image_generate": "kolors_image",
+      "image_edit": "kolors_image",
+      "video_generate": "wan_t2v_a14b",
+      "video_status": "wan_video_status"
+    },
+    "presets": {
+      "kimi_k2_5": {
+        "provider": "siliconflow",
+        "model": "Pro/moonshotai/Kimi-K2.5",
+        "endpoint": "/chat/completions",
+        "requestFormat": "openai_chat",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "temperature": 0.1,
+          "stream": false
+        }
+      },
+      "deepseek_v3_2": {
+        "provider": "siliconflow",
+        "model": "Pro/deepseek-ai/DeepSeek-V3.2",
+        "endpoint": "/chat/completions",
+        "requestFormat": "openai_chat",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "temperature": 0.1,
+          "stream": false
+        }
+      },
+      "minimax_m2_5": {
+        "provider": "siliconflow",
+        "model": "Pro/MiniMaxAI/MiniMax-M2.5",
+        "endpoint": "/chat/completions",
+        "requestFormat": "openai_chat",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "temperature": 0.1,
+          "stream": false
+        }
+      },
+      "kolors_image": {
+        "provider": "siliconflow",
+        "model": "Kwai-Kolors/Kolors",
+        "endpoint": "/images/generations",
+        "requestFormat": "siliconflow_image_generation",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "image_size": "1024x1024",
+          "batch_size": 1,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5
+        }
+      },
+      "qwen_image_edit_2509": {
+        "provider": "siliconflow",
+        "model": "Qwen/Qwen-Image-Edit-2509",
+        "endpoint": "/images/generations",
+        "requestFormat": "siliconflow_image_generation",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "num_inference_steps": 20,
+          "cfg": 4
+        }
+      },
+      "wan_t2v_a14b": {
+        "provider": "siliconflow",
+        "model": "Wan-AI/Wan2.2-T2V-A14B",
+        "endpoint": "/video/submit",
+        "requestFormat": "siliconflow_video_submit",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {
+          "image_size": "1280x720"
+        }
+      },
+      "wan_video_status": {
+        "provider": "siliconflow",
+        "model": "",
+        "endpoint": "/video/status",
+        "requestFormat": "siliconflow_video_status",
+        "authHeader": "Authorization",
+        "authScheme": "Bearer",
+        "defaultPayload": {}
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "proxy": null,
+      "search": {
+        "enabled": true,
+        "provider": "baidu_ai_search",
+        "apiKey": "",
+        "maxResults": 5,
+        "timeoutSeconds": 10,
+        "baseUrl": "https://qianfan.baidubce.com",
+        "searchPath": "/v2/ai_search/chat/completions",
+        "authMode": "x_appbuilder_bearer",
+        "model": "",
+        "searchSource": "baidu_search_v2",
+        "searchMode": "required",
+        "enableDeepSearch": false,
+        "enableCornerMarkers": false
+      }
+    }
+  }
+}
